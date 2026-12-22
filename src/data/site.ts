@@ -36,8 +36,8 @@ export const jobs = [
     when: '2026 — Now',
     title: 'Senior Software Engineer, Mobile',
     org: 'Read AI',
-    body: "Building Read AI's mobile app as part of the mobile engineering team.",
-    stack: ['Swift', 'iOS'],
+    body: "Building Read AI's iOS and Android apps on the mobile engineering team, with agentic development in the daily workflow.",
+    stack: ['Swift', 'iOS', 'Android', 'Claude Code', 'Codex', 'Agentic development'],
   },
   {
     when: 'Mar 2024 — 2026',
