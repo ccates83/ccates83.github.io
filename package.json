@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "Connor Cates's personal site — résumé, writing index, projects. Astro, static, Cloudflare.",
+  "description": "Connor Cates's personal site — résumé, writing index, projects. Astro, static, GitHub Pages.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

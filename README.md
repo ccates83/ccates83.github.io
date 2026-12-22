@@ -1,49 +1,70 @@
-# connor-cates-site
+# ccates83.github.io
 
-Connor Cates's personal site: résumé, an index of the writing on Medium, and project case studies. The "Signal" direction: dark, cinematic, motion-led.
+Source for the personal site of Connor Dos Santos Cates, a mobile engineer who builds with AI agents and writes about what he measures.
+
+**Live site: https://ccates83.github.io**
+
+| Page | What it holds |
+|---|---|
+| [`/`](https://ccates83.github.io) | Introduction, recent writing, selected work and career timeline |
+| [`/writing`](https://ccates83.github.io/writing) | Index of posts, each linking to the full article on Medium |
+| [`/resume`](https://ccates83.github.io/resume) | Résumé, printable to PDF from the browser |
+| `/work/<slug>` | Project case studies |
 
 ## Stack
 
-- **Astro 7**, static output (`dist/`), one HTML file per route.
-- **GSAP 3.15** (ScrollTrigger, SplitText) for choreography, **Lenis** for smooth scroll on GSAP's ticker.
-- **Native cross-document View Transitions** for page transitions — no client router; every navigation is a real page load.
-- Hosted on **GitHub Pages** at https://ccates83.github.io — `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+- **[Astro](https://astro.build) 7** with static output: one HTML file per route, no client-side router.
+- **[GSAP](https://gsap.com) 3** (ScrollTrigger, SplitText) for scroll and entrance animation, with **[Lenis](https://lenis.darkroom.engineering)** for smooth scrolling on GSAP's ticker.
+- **Cross-document View Transitions** for page transitions, so every navigation is a real page load.
+- **GitHub Pages** for hosting, deployed by GitHub Actions.
 
-## Commands
+## Running locally
+
+Requires Node.js 22 or later.
 
 ```bash
-npm run dev       # astro dev (Astro 7 daemonizes it — `npx astro dev stop` to stop)
-npm run build     # → dist/
-npm run preview   # serve dist/
+npm install
+npm run dev       # start the dev server
+npm run build     # build the static site into dist/
+npm run preview   # serve the built site
 ```
 
-## Where things live
+## Project structure
 
-| What | Where |
+| Path | Contents |
 |---|---|
-| Name, bio, links, jobs, education, skills, the six eras | `src/data/site.ts` |
-| Posts (Medium is canonical; files are frontmatter-only stubs) | `src/content/posts/*.md` |
-| Projects (frontmatter = home card; body = `/work/<slug>` case study) | `src/content/projects/*.md` |
-| Shared motion: Lenis, cursor, loader, reveals, magnetic | `src/scripts/core.ts` |
-| Home sections | `src/components/{Hero,Manifesto,PostList,Eras,WorkStack,Timeline}.astro` |
-| Design tokens + page-transition CSS | `src/styles/global.css` |
-| Rejected/explored mocks | `design/mocks/` |
+| `src/data/site.ts` | Name, bio, links, work history, education and skills |
+| `src/content/posts/` | One Markdown file per post. Medium holds the full text; these files hold the title, summary and link |
+| `src/content/projects/` | One Markdown file per project. Frontmatter drives the home page card; the body is the case study |
+| `src/pages/` | Routes: home, writing, résumé, case studies and the 404 page |
+| `src/components/` | Home page sections, navigation and footer |
+| `src/layouts/Base.astro` | Shared page shell and metadata |
+| `src/scripts/core.ts` | Shared motion: smooth scroll, cursor, loader and reveal animations |
+| `src/styles/global.css` | Design tokens and page-transition styles |
+| `design/mocks/` | Earlier design explorations, kept for reference |
+| `archive/` | Case studies no longer shown on the site |
 
-**Add a post:** new file in `src/content/posts/` with `number`, `title`, `summary`, `status` (`published` needs `date` + `url`). **Add a project:** new file in `src/content/projects/`; pick a `theme` and `visual`.
+### Adding content
 
-## Motion rules
+- **A post:** add a file to `src/content/posts/` with `number`, `title`, `summary` and `status`. A post with `status: published` also needs `date` and `url`.
+- **A project:** add a file to `src/content/projects/` and choose a `theme` and `visual` in its frontmatter.
 
-- Every animation respects `prefers-reduced-motion`: no Lenis, no loader, no pinning, static end states.
-- The loader plays once per browser session (home page only).
-- The custom cursor only appears on fine pointers; the native cursor stays on touch devices.
-- Page scripts wait on `ready` from `core.ts` so entrance animations start after the loader.
+The full schema for both is in `src/content.config.ts`.
 
-## Deploying
+## Accessibility and motion
 
-Push to `main`; the Pages workflow builds with `withastro/action` and publishes `dist/`. `build.format: 'file'` writes `writing.html`, which Pages serves at `/writing`.
+- Every animation respects `prefers-reduced-motion`. With reduced motion on, there is no smooth scrolling, loader or pinned section, and content renders in its final state.
+- The loader plays once per browser session, on the home page only.
+- The custom cursor appears only on devices with a fine pointer. Touch devices keep the native behaviour.
 
-To add a custom domain later: put the domain in `public/CNAME`, update `SITE_URL` in `astro.config.mjs` and `public/robots.txt`, then set DNS at the registrar.
+## Deployment
 
-## Still to do
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site with `withastro/action` and publishes `dist/` to GitHub Pages.
 
-- `og-image.png` for link previews, and a real résumé PDF (the résumé page currently prints to PDF via the browser).
+The build uses `build.format: 'file'`, so a route such as `/writing` is written as `writing.html` and served without a trailing slash.
+
+## Contact
+
+- Email: [cates.connor@gmail.com](mailto:cates.connor@gmail.com)
+- LinkedIn: [linkedin.com/in/connorcates](https://linkedin.com/in/connorcates)
+- Medium: [medium.com/@connorcates](https://medium.com/@connorcates)
