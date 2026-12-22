@@ -28,21 +28,23 @@ const fmt = (d?: Date) => d?.toLocaleDateString('en-US', { month: 'short', day: 
   .post { display: grid; grid-template-columns: 80px 1fr 180px 40px; gap: 24px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--line); position: relative; isolation: isolate; }
   .post::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); background: var(--bg2); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); z-index: -1; }
   .post:hover::before { transform: scaleY(1); }
-  h3 { font-size: clamp(24px, 3.4vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; transition: transform .6s var(--ease); }
-  .post:hover h3 { transform: translateX(16px); }
+  h3 { font-size: clamp(24px, 3.4vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; transition: translate .6s var(--ease); }
+  /* Hover uses `translate`, not `transform`: a CSS transition on `transform` fights the GSAP reveal and leaves the title offset. */
+  .post:hover h3 { translate: 16px 0; }
   .post:not(.live) h3 { color: var(--muted); }
   .d { color: var(--dim); }
   .st { color: var(--muted); }
   .live .st { color: var(--accent); }
-  .arr { font-size: 22px; transition: transform .6s var(--ease); color: var(--muted); }
-  .live:hover .arr { transform: translate(4px, -4px); color: var(--text); }
+  .arr { font-size: 22px; transition: translate .6s var(--ease), color .3s; color: var(--muted); }
+  .live:hover .arr { translate: 4px -4px; color: var(--text); }
   .preview { position: fixed; left: 0; top: 0; width: 340px; pointer-events: none; z-index: 40; opacity: 0; transform: scale(.6); }
   .card { background: var(--accent); color: #120804; border-radius: 4px; padding: 22px; height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
   .card p { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
   .card .mono { opacity: .7; }
   @media (max-width: 860px) {
     .post { grid-template-columns: 1fr 24px; gap: 8px 16px; padding: 26px 0; }
-    .d { display: none; } .st { grid-row: 2; }
+    .d { display: none; } .st { grid-row: 2; grid-column: 1; }
+    h3 { font-size: 24px; } .post:hover h3 { translate: none; }
     .preview { display: none; }
   }
 </style>
