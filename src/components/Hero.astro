@@ -38,7 +38,8 @@ import { person } from '../data/site';
   @media (max-width: 860px) {
     .hero { height: 260vh; }
     .copy { grid-template-columns: 1fr; } .meta { text-align: left; }
-    .phase .from, .scrollhint { display: none; } .phase { justify-content: flex-start; }
+    .phase .from, .scrollhint { display: none; } .phase { justify-content: flex-start; top: 76px; }
+    .copy { bottom: 6vh; gap: 20px; } .meta { max-width: none; }
   }
   @media (prefers-reduced-motion: reduce) { .hero { height: 100vh; } }
 </style>
@@ -68,9 +69,10 @@ import { person } from '../data/site';
     if (!reduce) t += 0.006;
     ctx.clearRect(0, 0, W, H);
     const mobile = W < 700;
-    const cx = W * (mobile ? 0.5 : 0.62), cy = H * 0.42, R = Math.min(W, H) * 0.34;
+    // On phones the name fills the lower half, so the swarm sits higher and smaller to stay clear of it.
+    const cx = W * (mobile ? 0.5 : 0.62), cy = H * (mobile ? 0.29 : 0.42), R = Math.min(W, H) * (mobile ? 0.28 : 0.34);
     const m = state.morph, ease = m < 0.5 ? 4 * m * m * m : 1 - Math.pow(-2 * m + 2, 3) / 2;
-    const lineY = H * 0.42, x0 = W * 0.12, x1 = W * 0.88;
+    const lineY = cy, x0 = W * 0.12, x1 = W * 0.88;
     for (const p of P) {
       const ang = p.a + t * p.s * (p.r > 0.5 ? 1 : -1);
       const rr = R * (0.25 + p.r * 0.85) + Math.sin(t * 3 + p.ph) * 18;

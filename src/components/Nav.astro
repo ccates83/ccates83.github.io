@@ -29,5 +29,10 @@ const items = [
   .r { display: block; transition: transform .5s var(--ease); }
   .r::after { content: attr(data-t); position: absolute; left: 0; top: 100%; }
   ul a:hover .r { transform: translateY(-100%); }
-  @media (max-width: 860px) { ul li:not(:last-child) { display: none; } }
+  @media (max-width: 860px) {
+    /* On small screens content scrolls directly under the bar, so it gets a solid backdrop instead of the blend mode. */
+    nav.top { mix-blend-mode: normal; padding: 12px var(--gutter); background: rgba(8, 9, 10, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .brand { white-space: nowrap; }
+    ul li:not(:last-child) { display: none; }
+  }
 </style>

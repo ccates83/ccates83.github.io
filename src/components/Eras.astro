@@ -43,22 +43,35 @@ const md = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
   .spacer { flex: 0 0 20vw; }
   .bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; height: 1px; background: var(--line); }
   .bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-  @media (prefers-reduced-motion: reduce) {
-    .eras { height: auto; } .track { flex-direction: column; align-items: stretch; padding: 110px var(--gutter); gap: 24px; }
+  /* Phones and reduced motion get a plain vertical list: no pin, no sideways scroll. */
+  @media (max-width: 860px), (prefers-reduced-motion: reduce) {
+    .eras { height: auto; overflow: visible; } .track { flex-direction: column; align-items: stretch; padding: 110px var(--gutter); gap: 24px; }
+    .intro { flex: none; padding-right: 0; padding-bottom: 32px; }
     .era { height: auto; flex: none; gap: 24px; border-left: 0; border-top: 1px solid var(--line); padding: 32px 0; } .bar, .spacer { display: none; }
+    .big { font-size: 96px; }
   }
 </style>
 
 <script>
   import { gsap, reduce } from '../scripts/core';
   if (!reduce) {
-    const track = document.querySelector<HTMLElement>('.eras .track')!;
-    const dist = () => track.scrollWidth - innerWidth;
-    const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.eras', pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } });
-    gsap.to('.eras .bar i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.eras', start: 'top top', end: () => '+=' + dist(), scrub: true, invalidateOnRefresh: true } });
-    document.querySelectorAll<HTMLElement>('.era').forEach((era) =>
-      gsap.from(era.querySelectorAll('.big, h3, p, .dots i'), { y: 50, opacity: 0, stagger: 0.03, ease: 'expo.out', duration: 1,
-        scrollTrigger: { trigger: era, containerAnimation: hz, start: 'left 85%' } }));
+    const mm = gsap.matchMedia();
+    // Wide screens: pin the section and scroll the eras sideways.
+    mm.add('(min-width: 861px)', () => {
+      const track = document.querySelector<HTMLElement>('.eras .track')!;
+      const dist = () => track.scrollWidth - innerWidth;
+      const hz = gsap.to(track, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: '.eras', pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } });
+      gsap.to('.eras .bar i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.eras', start: 'top top', end: () => '+=' + dist(), scrub: true, invalidateOnRefresh: true } });
+      document.querySelectorAll<HTMLElement>('.era').forEach((era) =>
+        gsap.from(era.querySelectorAll('.big, h3, p, .dots i'), { y: 50, opacity: 0, stagger: 0.03, ease: 'expo.out', duration: 1,
+          scrollTrigger: { trigger: era, containerAnimation: hz, start: 'left 85%' } }));
+    });
+    // Phones: the eras are a vertical list, each revealed as it scrolls in.
+    mm.add('(max-width: 860px)', () => {
+      document.querySelectorAll<HTMLElement>('.era').forEach((era) =>
+        gsap.from(era.querySelectorAll('.big, h3, p, .dots i'), { y: 30, opacity: 0, stagger: 0.03, ease: 'expo.out', duration: 1,
+          scrollTrigger: { trigger: era, start: 'top 88%' } }));
+    });
   }
 </script>
