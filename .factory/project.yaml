@@ -1,0 +1,25 @@
+version: 1
+name: ccates83.github.io
+github:
+  owner: ccates83
+  repo: ccates83.github.io
+  # Label pickup: the factory touches only tickets the operator marks (never auto).
+  pickup: label
+defaultBranch: main
+verify:
+  commands:
+    - npm ci
+    - npm run build
+  timeoutSeconds: 600
+merge:
+  # PR only: the operator merges. Merging to main no longer deploys (see release below).
+  auto: false
+  method: squash
+release:
+  target: github-pages
+  # The deploy workflow stamps the release tag into <meta name="version"> at build time.
+  healthCheck:
+    url: https://ccates83.github.io/
+    expect: '<meta name="version" content="{version}"'
+  rollback: previous-tag
+  deployWorkflow: deploy.yml

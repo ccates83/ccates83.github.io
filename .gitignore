@@ -9,3 +9,6 @@ dist/
 !.env.example
 .secrets/
 *.p8
+.factory/worktrees/
+.factory/runs/
+.factory/map/
