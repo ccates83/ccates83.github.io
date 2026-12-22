@@ -1,14 +1,13 @@
 // Single source for personal facts, résumé and the agent-setup arc.
-// Facts come from the old personal-site data.ts and the brain-vault Blog notes.
 
 export const person = {
   name: 'Connor Dos Santos Cates',
   fullName: 'Connor Dos Santos Cates',
   role: 'Senior Software Engineer',
-  company: 'Vivint',
+  company: 'Read AI',
   location: 'Boston, MA',
   positioning: 'Engineer building with AI',
-  bio: "iOS engineer at Vivint. I spent five months cutting my agent setup down to the parts that earn their keep, and I write up what I measure.",
+  bio: "Mobile engineer at Read AI. I spent five months cutting my agent setup down to the parts that earn their keep, and I write up what I measure.",
   email: 'cates.connor@gmail.com',
   links: {
     github: 'https://github.com/ccates83',
@@ -34,10 +33,17 @@ export const eras = [
 
 export const jobs = [
   {
-    when: 'Mar 2024 — Now',
+    when: '2026 — Now',
+    title: 'Senior Software Engineer, Mobile',
+    org: 'Read AI',
+    body: "Building Read AI's mobile app as part of the mobile engineering team.",
+    stack: ['Swift', 'iOS'],
+  },
+  {
+    when: 'Mar 2024 — 2026',
     title: 'Senior Software Engineer',
     org: 'Vivint',
-    body: 'Lead mobile development on a major app re-architecture with user-driven information architecture and progressive rollout. Architected the networking and data-layer restructure. Lead company-wide iOS standards for package versioning and data-layer practice; drive UX decisions with design; interview across iOS, Android and backend; mentor junior engineers.',
+    body: 'Led mobile development on a major app re-architecture with user-driven information architecture and progressive rollout. Architected the networking and data-layer restructure. Led company-wide iOS standards for package versioning and data-layer practice, drove UX decisions with design, interviewed across iOS, Android and backend, and mentored junior engineers.',
     stack: ['Swift', 'SwiftUI', 'Combine', 'REST', 'SPM'],
   },
   {

@@ -6,3 +6,6 @@ dist/
 .env.*
 .wrangler/
 .claude/
+!.env.example
+.secrets/
+*.p8
