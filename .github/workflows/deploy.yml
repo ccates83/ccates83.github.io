@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
+# Deploys on a release tag, or when dispatched (the factory dispatches it with the tag as the ref).
+# A merge to main no longer deploys: it waits for the next release.
 on:
   push:
-    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -17,8 +19,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # The tag being deployed (vX.Y.Z); the site renders it as <meta name="version">.
+      SITE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
       - uses: withastro/action@v6
         with:
           node-version: 22
