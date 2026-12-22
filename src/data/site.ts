@@ -1,4 +1,4 @@
-// Single source for personal facts, résumé and the agent-setup arc.
+// Single source for personal facts, résumé, working principles and the agent-setup arc.
 
 export const person = {
   name: 'Connor Dos Santos Cates',
@@ -7,7 +7,7 @@ export const person = {
   company: 'Read AI',
   location: 'Boston, MA',
   positioning: 'Engineer building with AI',
-  bio: "Mobile engineer at Read AI. I spent five months cutting my agent setup down to the parts that earn their keep, and I write up what I measure.",
+  bio: "Mobile engineer at Read AI. I build with Claude Code and Codex, and I put the rules in code so a model is only asked for the work that needs judgment.",
   email: 'cates.connor@gmail.com',
   links: {
     github: 'https://github.com/ccates83',
@@ -17,9 +17,15 @@ export const person = {
 };
 
 export const principles = [
-  'Determinism beats orchestration.',
-  'Measure before and after.',
-  'Safety through revert, not approval.',
+  { title: 'Determinism beats orchestration.', body: 'Rules over data go in a script with tests. A model is called only for the step that needs judgment.' },
+  { title: 'Code holds the dangerous powers.', body: 'Agents edit files in their own worktree. Only the orchestrating code pushes, opens pull requests or merges.' },
+  { title: 'Verification over role-play.', body: 'No persona hand-offs. A change clears build, lint, types, tests, coverage and review, or it goes back with the evidence.' },
+  { title: 'Tests first, then locked.', body: 'Acceptance tests are written before the code and protected by hash, so the agent that implements cannot edit them to pass.' },
+  { title: 'Fail closed on model output.', body: 'A verdict that cannot be parsed can only make the result stricter. It never counts as an approval.' },
+  { title: 'A different model reviews.', body: 'Claude Code writes and Codex reviews, so the review comes from a different provider than the code.' },
+  { title: 'Escalate on evidence.', body: 'A step moves to a stronger model only after repeated, counted failures. Never by default.' },
+  { title: 'Measure before and after.', body: 'Every model call goes on a ledger. A value nobody measured is recorded as unknown, never as zero.' },
+  { title: 'Safety through revert, not approval.', body: 'Each autonomous change is one commit that can be reverted on its own.' },
 ];
 
 export const eras = [
@@ -28,7 +34,8 @@ export const eras = [
   { n: '3', title: 'Watchers', body: 'One terminal per watcher, each waiting for work.', dots: 10 },
   { n: '4', title: 'Headless workers', body: 'Detached `claude -p` jobs that only a status script could see.', dots: 6 },
   { n: '5', title: 'Script-first', body: 'Rules over fetched data move into tested scripts.', dots: 3 },
-  { n: '6', title: 'One dashboard', body: "Every remaining model run is a row in Claude Code's agent view.", dots: 1, now: true },
+  { n: '6', title: 'One dashboard', body: "Every remaining model run is a row in Claude Code's agent view.", dots: 1 },
+  { n: '7', title: 'Ticket to pull request', body: 'A state machine walks each ticket through tests, code, gates and review. Claude Code writes, Codex reviews, code decides.', dots: 2, now: true },
 ];
 
 export const jobs = [
@@ -71,6 +78,6 @@ export const education = {
 export const skills = [
   { group: 'Languages', items: ['Swift', 'Objective-C', 'TypeScript', 'Python', 'SQL'] },
   { group: 'Apple', items: ['SwiftUI', 'UIKit', 'SwiftData', 'CloudKit', 'Combine', 'XCTest'] },
-  { group: 'AI tooling', items: ['Claude Code', 'Headless agents', 'MCP', 'Evaluation & measurement'] },
+  { group: 'AI tooling', items: ['Claude Code', 'Codex', 'Headless agents', 'MCP', 'Verification gates', 'Evaluation & measurement'] },
   { group: 'Practice', items: ['Architecture', 'Mentoring', 'Technical interviewing', 'Standards'] },
 ];
