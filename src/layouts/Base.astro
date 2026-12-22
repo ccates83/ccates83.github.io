@@ -3,10 +3,13 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { person } from '../data/site';
+import pkg from '../../package.json';
 
 interface Props { title?: string; description?: string; loader?: boolean; footer?: boolean }
 const { title, description = `${person.name} — ${person.positioning}. ${person.bio}`, loader = false, footer = true } = Astro.props;
 const fullTitle = title ? `${title} · ${person.name}` : `${person.name} — ${person.positioning}`;
+// The release tag (vX.Y.Z) is passed in by the deploy workflow; local builds fall back to package.json.
+const version = (process.env.SITE_VERSION ?? '').replace(/^v/, '') || pkg.version;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 ---
 <!doctype html>
@@ -21,6 +24,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
+  <meta name="version" content={version} />
   <meta name="theme-color" content="#08090a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />

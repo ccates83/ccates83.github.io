@@ -59,7 +59,7 @@ The full schema for both is in `src/content.config.ts`.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site with `withastro/action` and publishes `dist/` to GitHub Pages.
+Pushing a `v*` tag (or dispatching the workflow for a tag) runs `.github/workflows/deploy.yml`, which builds that tag with `withastro/action` and publishes `dist/` to GitHub Pages. A merge to `main` does not deploy; it waits for the next release. The build renders the release version as `<meta name="version">`.
 
 The build uses `build.format: 'file'`, so a route such as `/writing` is written as `writing.html` and served without a trailing slash.
 
