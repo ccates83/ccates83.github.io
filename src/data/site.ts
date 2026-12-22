@@ -40,14 +40,14 @@ export const eras = [
 
 export const jobs = [
   {
-    when: '2026 — Now',
+    when: 'Nov 2026 — Now',
     title: 'Senior Software Engineer, Mobile',
     org: 'Read AI',
     body: "Building Read AI's iOS and Android apps on the mobile engineering team, with agentic development in the daily workflow.",
     stack: ['Swift', 'iOS', 'Android', 'Claude Code', 'Codex', 'Agentic development'],
   },
   {
-    when: 'Mar 2024 — 2026',
+    when: 'Mar 2024 — Nov 2026',
     title: 'Senior Software Engineer',
     org: 'Vivint',
     body: 'Led mobile development on a major app re-architecture with user-driven information architecture and progressive rollout. Architected the networking and data-layer restructure. Led company-wide iOS standards for package versioning and data-layer practice, drove UX decisions with design, interviewed across iOS, Android and backend, and mentored junior engineers.',
